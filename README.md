@@ -11,7 +11,8 @@ uv run ci-triage prepare path/to/job.log   # or - to read stdin
 ```
 
 Prints the short excerpt a model would see: colour codes and timestamps removed, secrets
-redacted, and original line numbers kept (`>` marks the first fatal error).
+redacted, and original line numbers kept (`>` marks the first fatal error, `*` the last
+`Caused by:` in its stack trace, `!` a cancelled or timed-out job).
 
 ## Develop
 

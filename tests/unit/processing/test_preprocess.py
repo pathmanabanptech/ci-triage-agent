@@ -38,9 +38,9 @@ REAL_LOGS = {
         None,
     ),
     ("case-03", "gradle.log"): (
-        543,
-        ErrorKind.out_of_memory,
-        "Caused by: java.lang.OutOfMemoryError",
+        540,
+        ErrorKind.test_failure,
+        "PetClinicIntegrationTests > findAll() FAILED",
         (550, ErrorKind.cancelled),
     ),
 }
@@ -173,6 +173,8 @@ def _lines(*texts: str) -> str:
         ("[ERROR] Failed to execute goal x", ErrorKind.maven_error),
         ("/src/A.java:12: error: cannot find symbol", ErrorKind.javac_error),
         ("FAILURE: Build failed with an exception.", ErrorKind.gradle_failure),
+        ("ATests > b() FAILED", ErrorKind.test_failure),
+        ("ATests > Nested > [1] x=1 FAILED", ErrorKind.test_failure),
         ("* What went wrong:", ErrorKind.gradle_failure),
         ("java.lang.OutOfMemoryError: GC overhead limit exceeded", ErrorKind.out_of_memory),
         ("##[error]The operation was canceled.", ErrorKind.cancelled),
@@ -197,6 +199,8 @@ def test_detects_each_fatal_kind(text: str, kind: ErrorKind) -> None:
         "2026-11-07T23:37:20.695Z ERROR 2688 --- [main] o.s.Foo : spring log line",
         "##[error]Process completed with exit code 1.",
         "-Werror passed to javac",
+        "> Task :test FAILED",
+        "ATests > b() PASSED",
     ],
 )
 def test_ignores_non_fatal_lines(text: str) -> None:
@@ -216,3 +220,132 @@ def test_no_fatal_error_gives_head_and_tail_only() -> None:
     assert ex.first_error is None and ex.termination is None
     assert [line.number for line in ex.lines] == [1, 2, 3, 4, 5, 196, 197, 198, 199, 200]
     assert "[190 lines omitted]" in ex.render()
+
+
+# ----------------------------------------------------------- unit: root cause
+
+LONG_CAUSE = "synthetic-long-cause", "maven.log"
+
+
+def _root_cause(*texts: str) -> str | None:
+    cause = preprocess("\n".join(texts)).root_cause
+    return cause.text.strip() if cause else None
+
+
+def test_root_cause_beyond_the_window_is_kept() -> None:
+    raw = _raw(*LONG_CAUSE)
+    ex = preprocess(raw)
+    assert ex.first_error is not None and ex.root_cause is not None
+    assert ex.root_cause.text == "Caused by: java.net.ConnectException: Connection refused"
+    assert ex.root_cause.number > ex.first_error.line.number + ExcerptConfig().after
+    assert f"{ex.root_cause.number}* Caused by: java.net.ConnectException" in ex.render()
+
+    n = ex.root_cause.number
+    kept = {line.number for line in ex.lines}
+    assert set(range(n, n + 6)) <= kept
+    assert n - 1 not in kept and n + 6 not in kept  # 6 extra lines, no more
+
+
+def test_root_cause_inside_the_window_adds_nothing() -> None:
+    raw = "\n".join(
+        ["[ERROR] T.a <<< ERROR!", "a.E: x", "\tat a.B", "Caused by: a.F: y", "\tat a.C"]
+        + [f"line {i}" for i in range(200)]
+    )
+    ex = preprocess(raw, ExcerptConfig(head=0, before=0, after=3, tail=0))
+    assert ex.root_cause is not None and ex.root_cause.number == 4
+    assert [line.number for line in ex.lines] == [1, 2, 3, 4]
+
+
+@pytest.mark.parametrize(
+    ("case", "log", "kept"),
+    [
+        ("case-01", "maven.log", 94),
+        ("case-01", "gradle.log", 99),
+        ("case-02", "gradle.log", 100),
+        ("case-03", "maven.log", 186),
+        ("case-03", "gradle.log", 76),
+    ],
+)
+def test_root_cause_does_not_grow_real_excerpts(case: str, log: str, kept: int) -> None:
+    assert len(preprocess(_raw(case, log)).lines) == kept
+
+
+def test_first_error_marker_wins_over_root_cause() -> None:
+    ex = preprocess(_raw("case-03", "maven.log"))
+    assert ex.first_error is not None and ex.root_cause == ex.first_error.line
+    assert "4078> " in ex.render()
+
+
+@pytest.mark.parametrize(("case", "log"), [k for k in REAL_LOGS if k[0] != "case-03"])
+def test_compile_errors_have_no_root_cause(case: str, log: str) -> None:
+    assert preprocess(_raw(case, log)).root_cause is None
+
+
+@pytest.mark.parametrize(
+    "separator",
+    [
+        ["[INFO] Running B"],
+        ["", "[ERROR] B.b <<< ERROR!"],
+        ["B > b() FAILED"],
+        ["b.E: another trace"],
+    ],
+)
+def test_root_cause_ignores_a_later_failure(separator: list[str]) -> None:
+    trace = ["[ERROR] A.a <<< ERROR!", "a.E: x", "\tat a.B", "Caused by: a.F: mine", "\tat a.C"]
+    later = ["b.E: x", "\tat b.B", "Caused by: b.F: other", "\tat b.C"]
+    assert _root_cause(*trace, *separator, *later) == "Caused by: a.F: mine"
+
+
+def test_gradle_cause_without_frames_does_not_reach_the_next_test() -> None:
+    assert (
+        _root_cause(
+            "    Caused by: java.lang.OutOfMemoryError at A.java:1",
+            "",
+            "BTests > b() FAILED",
+            "    b.E at B.java:1",
+            "        Caused by: b.F at B.java:2",
+        )
+        == "Caused by: java.lang.OutOfMemoryError at A.java:1"
+    )
+
+
+def test_root_cause_after_a_multi_line_message() -> None:
+    assert (
+        _root_cause(
+            "[ERROR] A.a <<< ERROR!",
+            "a.E: x",
+            "\tat a.B",
+            "Caused by: a.F: first line",
+            "",
+            "    second line",
+            "\tat a.C",
+            "\t... 12 common frames omitted",
+            "Caused by: a.G: deepest",
+        )
+        == "Caused by: a.G: deepest"
+    )
+
+
+def test_root_cause_ignores_suppressed_exceptions() -> None:
+    head = ["[ERROR] A.a <<< ERROR!", "a.E: x", "\tat a.B"]
+    suppressed = ["\tSuppressed: s.E: y", "\t\tat s.B", "\tCaused by: s.F: z", "\t\t... 3 more"]
+    assert _root_cause(*head, *suppressed) is None
+    own = ["Caused by: a.F: mine", "\tat a.C"]
+    assert _root_cause(*head, *suppressed, *own) == "Caused by: a.F: mine"
+    assert _root_cause(*head, *own, *suppressed) == "Caused by: a.F: mine"
+
+
+def test_gradle_short_format_names_the_test_and_its_cause() -> None:
+    ex = preprocess(_raw("case-03", "gradle.log"))
+    assert ex.root_cause is not None and ex.root_cause.number == 543
+    assert "java.lang.OutOfMemoryError" in ex.root_cause.text
+
+
+def test_gradle_full_format_names_the_test_and_its_cause() -> None:
+    ex = preprocess(_raw("generated-test-failure", "gradle.log"))
+    assert ex.first_error is not None and ex.root_cause is not None
+    assert ex.first_error.kind is ErrorKind.test_failure
+    assert ex.first_error.line.text == "OwnerRepositoryTests > shouldFindOwners() FAILED"
+    # The deepest cause of this test, not the next test's NullPointerException.
+    assert ex.root_cause.text.strip() == "java.net.ConnectException: Connection refused"
+    assert ex.root_cause in ex.lines

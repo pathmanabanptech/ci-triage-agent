@@ -1,0 +1,267 @@
+2026-11-08T14:05:00.0000000Z Current runner version: '2.330.0'
+2026-11-08T14:05:00.1000000Z ##[group]Run ./mvnw -B verify
+2026-11-08T14:05:00.2000000Z [36;1m./mvnw -B verify[0m
+2026-11-08T14:05:00.3000000Z ##[endgroup]
+2026-11-08T14:05:00.4000000Z [INFO] Scanning for projects...
+2026-11-08T14:05:00.5000000Z [INFO] Building step 1
+2026-11-08T14:05:00.6000000Z [INFO] Building step 2
+2026-11-08T14:05:00.7000000Z [INFO] Building step 3
+2026-11-08T14:05:00.8000000Z [INFO] Building step 4
+2026-11-08T14:05:00.9000000Z [INFO] Building step 5
+2026-11-08T14:05:01.0000000Z [INFO] Building step 6
+2026-11-08T14:05:01.1000000Z [INFO] Building step 7
+2026-11-08T14:05:01.2000000Z [INFO] Building step 8
+2026-11-08T14:05:01.3000000Z [INFO] Building step 9
+2026-11-08T14:05:01.4000000Z [INFO] Building step 10
+2026-11-08T14:05:01.5000000Z [INFO] Building step 11
+2026-11-08T14:05:01.6000000Z [INFO] Building step 12
+2026-11-08T14:05:01.7000000Z [INFO] Building step 13
+2026-11-08T14:05:01.8000000Z [INFO] Building step 14
+2026-11-08T14:05:01.9000000Z [INFO] Building step 15
+2026-11-08T14:05:02.0000000Z [INFO] Building step 16
+2026-11-08T14:05:02.1000000Z [INFO] Building step 17
+2026-11-08T14:05:02.2000000Z [INFO] Building step 18
+2026-11-08T14:05:02.3000000Z [INFO] Building step 19
+2026-11-08T14:05:02.4000000Z [INFO] Building step 20
+2026-11-08T14:05:02.5000000Z [INFO] Building step 21
+2026-11-08T14:05:02.6000000Z [INFO] Building step 22
+2026-11-08T14:05:02.7000000Z [INFO] Building step 23
+2026-11-08T14:05:02.8000000Z [INFO] Building step 24
+2026-11-08T14:05:02.9000000Z [INFO] Building step 25
+2026-11-08T14:05:03.0000000Z [INFO] Building step 26
+2026-11-08T14:05:03.1000000Z [INFO] Building step 27
+2026-11-08T14:05:03.2000000Z [INFO] Building step 28
+2026-11-08T14:05:03.3000000Z [INFO] Building step 29
+2026-11-08T14:05:03.4000000Z [INFO] Building step 30
+2026-11-08T14:05:03.5000000Z [INFO] Building step 31
+2026-11-08T14:05:03.6000000Z [INFO] Building step 32
+2026-11-08T14:05:03.7000000Z [INFO] Building step 33
+2026-11-08T14:05:03.8000000Z [INFO] Building step 34
+2026-11-08T14:05:03.9000000Z [INFO] Building step 35
+2026-11-08T14:05:04.0000000Z [INFO] Building step 36
+2026-11-08T14:05:04.1000000Z [INFO] Building step 37
+2026-11-08T14:05:04.2000000Z [INFO] Building step 38
+2026-11-08T14:05:04.3000000Z [INFO] Building step 39
+2026-11-08T14:05:04.4000000Z [INFO] Building step 40
+2026-11-08T14:05:04.5000000Z [INFO] Building step 41
+2026-11-08T14:05:04.6000000Z [INFO] Building step 42
+2026-11-08T14:05:04.7000000Z [INFO] Building step 43
+2026-11-08T14:05:04.8000000Z [INFO] Building step 44
+2026-11-08T14:05:04.9000000Z [INFO] Building step 45
+2026-11-08T14:05:05.0000000Z [INFO] Building step 46
+2026-11-08T14:05:05.1000000Z [INFO] Building step 47
+2026-11-08T14:05:05.2000000Z [INFO] Building step 48
+2026-11-08T14:05:05.3000000Z [INFO] Building step 49
+2026-11-08T14:05:05.4000000Z [INFO] Building step 50
+2026-11-08T14:05:05.5000000Z [INFO] Building step 51
+2026-11-08T14:05:05.6000000Z [INFO] Building step 52
+2026-11-08T14:05:05.7000000Z [INFO] Building step 53
+2026-11-08T14:05:05.8000000Z [INFO] Building step 54
+2026-11-08T14:05:05.9000000Z [INFO] Building step 55
+2026-11-08T14:05:06.0000000Z [INFO] Building step 56
+2026-11-08T14:05:06.1000000Z [INFO] Building step 57
+2026-11-08T14:05:06.2000000Z [INFO] Building step 58
+2026-11-08T14:05:06.3000000Z [INFO] Building step 59
+2026-11-08T14:05:06.4000000Z [INFO] Building step 60
+2026-11-08T14:05:06.5000000Z [INFO]  T E S T S
+2026-11-08T14:05:06.6000000Z [INFO] Running org.springframework.samples.petclinic.owner.OwnerRepositoryTests
+2026-11-08T14:05:06.7000000Z [ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 6.214 s <<< FAILURE! -- in org.springframework.samples.petclinic.owner.OwnerRepositoryTests
+2026-11-08T14:05:06.8000000Z [ERROR] org.springframework.samples.petclinic.owner.OwnerRepositoryTests.shouldFindOwners -- Time elapsed: 0.012 s <<< ERROR!
+2026-11-08T14:05:06.9000000Z java.lang.IllegalStateException: Failed to load ApplicationContext for [WebMergedContextConfiguration@4c1909a3 testClass = org.springframework.samples.petclinic.owner.OwnerRepositoryTests]
+2026-11-08T14:05:07.0000000Z 	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+2026-11-08T14:05:07.1000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:422)
+2026-11-08T14:05:07.2000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(ClassBasedTestDescriptor.java:334)
+2026-11-08T14:05:07.3000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:07.4000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:333)
+2026-11-08T14:05:07.5000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(ClassBasedTestDescriptor.java:322)
+2026-11-08T14:05:07.6000000Z 	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+2026-11-08T14:05:07.7000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(ClassBasedTestDescriptor.java:321)
+2026-11-08T14:05:07.8000000Z 	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:27)
+2026-11-08T14:05:07.9000000Z 	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:127)
+2026-11-08T14:05:08.0000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:08.1000000Z 	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:126)
+2026-11-08T14:05:08.2000000Z 	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:70)
+2026-11-08T14:05:08.3000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0(NodeTestTask.java:144)
+2026-11-08T14:05:08.4000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:08.5000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:144)
+2026-11-08T14:05:08.6000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:110)
+2026-11-08T14:05:08.7000000Z 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+2026-11-08T14:05:08.8000000Z 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+2026-11-08T14:05:08.9000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+2026-11-08T14:05:09.0000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:09.1000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+2026-11-08T14:05:09.2000000Z 	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+2026-11-08T14:05:09.3000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+2026-11-08T14:05:09.4000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:09.5000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+2026-11-08T14:05:09.6000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+2026-11-08T14:05:09.7000000Z 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+2026-11-08T14:05:09.8000000Z 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+2026-11-08T14:05:09.9000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+2026-11-08T14:05:10.0000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:10.1000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+2026-11-08T14:05:10.2000000Z 	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+2026-11-08T14:05:10.3000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+2026-11-08T14:05:10.4000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:10.5000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+2026-11-08T14:05:10.6000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+2026-11-08T14:05:10.7000000Z 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+2026-11-08T14:05:10.8000000Z 	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+2026-11-08T14:05:10.9000000Z 	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+2026-11-08T14:05:11.0000000Z 	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+2026-11-08T14:05:11.1000000Z 	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+2026-11-08T14:05:11.2000000Z 	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+2026-11-08T14:05:11.3000000Z 	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+2026-11-08T14:05:11.4000000Z 	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+2026-11-08T14:05:11.5000000Z 	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+2026-11-08T14:05:11.6000000Z 	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+2026-11-08T14:05:11.7000000Z 	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+2026-11-08T14:05:11.8000000Z 	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+2026-11-08T14:05:11.9000000Z 	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+2026-11-08T14:05:12.0000000Z 	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+2026-11-08T14:05:12.1000000Z 	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+2026-11-08T14:05:12.2000000Z 	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+2026-11-08T14:05:12.3000000Z 	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+2026-11-08T14:05:12.4000000Z 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+2026-11-08T14:05:12.5000000Z 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+2026-11-08T14:05:12.6000000Z 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+2026-11-08T14:05:12.7000000Z 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+2026-11-08T14:05:12.8000000Z 	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+2026-11-08T14:05:12.9000000Z 	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+2026-11-08T14:05:13.0000000Z 	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+2026-11-08T14:05:13.1000000Z 	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.lambda$execute$2(JUnitPlatformProvider.java:207)
+2026-11-08T14:05:13.2000000Z 	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133)
+2026-11-08T14:05:13.3000000Z 	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:205)
+2026-11-08T14:05:13.4000000Z 	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+2026-11-08T14:05:13.5000000Z 	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:132)
+2026-11-08T14:05:13.6000000Z 	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+2026-11-08T14:05:13.7000000Z 	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+2026-11-08T14:05:13.8000000Z 	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+2026-11-08T14:05:13.9000000Z 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-11-08T14:05:14.0000000Z Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'ownerController': Unsatisfied dependency expressed through constructor parameter 0
+2026-11-08T14:05:14.1000000Z 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804)
+2026-11-08T14:05:14.2000000Z 	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240)
+2026-11-08T14:05:14.3000000Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1380)
+2026-11-08T14:05:14.4000000Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1219)
+2026-11-08T14:05:14.5000000Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565)
+2026-11-08T14:05:14.6000000Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525)
+2026-11-08T14:05:14.7000000Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333)
+2026-11-08T14:05:14.8000000Z 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+2026-11-08T14:05:14.9000000Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331)
+2026-11-08T14:05:15.0000000Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196)
+2026-11-08T14:05:15.1000000Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1225)
+2026-11-08T14:05:15.2000000Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1191)
+2026-11-08T14:05:15.3000000Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1121)
+2026-11-08T14:05:15.4000000Z 	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:994)
+2026-11-08T14:05:15.5000000Z 	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621)
+2026-11-08T14:05:15.6000000Z 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143)
+2026-11-08T14:05:15.7000000Z 	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756)
+2026-11-08T14:05:15.8000000Z 	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445)
+2026-11-08T14:05:15.9000000Z 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321)
+2026-11-08T14:05:16.0000000Z 	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$2(SpringBootContextLoader.java:155)
+2026-11-08T14:05:16.1000000Z 	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58)
+2026-11-08T14:05:16.2000000Z 	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46)
+2026-11-08T14:05:16.3000000Z 	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1465)
+2026-11-08T14:05:16.4000000Z 	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:600)
+2026-11-08T14:05:16.5000000Z 	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:155)
+2026-11-08T14:05:16.6000000Z 	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:114)
+2026-11-08T14:05:16.7000000Z 	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:247)
+2026-11-08T14:05:16.8000000Z 	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(DefaultCacheAwareContextLoaderDelegate.java:167)
+2026-11-08T14:05:16.9000000Z 	... 90 more
+2026-11-08T14:05:17.0000000Z Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSourceScriptDatabaseInitializer': Failed to obtain JDBC Connection
+2026-11-08T14:05:17.1000000Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1815)
+2026-11-08T14:05:17.2000000Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603)
+2026-11-08T14:05:17.3000000Z 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525)
+2026-11-08T14:05:17.4000000Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333)
+2026-11-08T14:05:17.5000000Z 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+2026-11-08T14:05:17.6000000Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331)
+2026-11-08T14:05:17.7000000Z 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201)
+2026-11-08T14:05:17.8000000Z 	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:229)
+2026-11-08T14:05:17.9000000Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1769)
+2026-11-08T14:05:18.0000000Z 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1658)
+2026-11-08T14:05:18.1000000Z 	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912)
+2026-11-08T14:05:18.2000000Z 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791)
+2026-11-08T14:05:18.3000000Z 	... 117 more
+2026-11-08T14:05:18.4000000Z Caused by: java.net.ConnectException: Connection refused
+2026-11-08T14:05:18.5000000Z 	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+2026-11-08T14:05:18.6000000Z 	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+2026-11-08T14:05:18.7000000Z 	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:547)
+2026-11-08T14:05:18.8000000Z 	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+2026-11-08T14:05:18.9000000Z 	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+2026-11-08T14:05:19.0000000Z 	at java.base/java.net.Socket.connect(Socket.java:633)
+2026-11-08T14:05:19.1000000Z 	at org.postgresql.core.PGStream.createSocket(PGStream.java:243)
+2026-11-08T14:05:19.2000000Z 	... 129 more
+2026-11-08T14:05:19.3000000Z 
+2026-11-08T14:05:19.4000000Z [INFO] Running org.springframework.samples.petclinic.vet.VetControllerTests
+2026-11-08T14:05:19.5000000Z [ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.301 s <<< FAILURE! -- in org.springframework.samples.petclinic.vet.VetControllerTests
+2026-11-08T14:05:19.6000000Z [ERROR] org.springframework.samples.petclinic.vet.VetControllerTests.shouldListVets -- Time elapsed: 0.020 s <<< ERROR!
+2026-11-08T14:05:19.7000000Z jakarta.servlet.ServletException: Request processing failed
+2026-11-08T14:05:19.8000000Z 	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+2026-11-08T14:05:19.9000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:422)
+2026-11-08T14:05:20.0000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(ClassBasedTestDescriptor.java:334)
+2026-11-08T14:05:20.1000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:20.2000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:333)
+2026-11-08T14:05:20.3000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(ClassBasedTestDescriptor.java:322)
+2026-11-08T14:05:20.4000000Z 	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+2026-11-08T14:05:20.5000000Z 	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(ClassBasedTestDescriptor.java:321)
+2026-11-08T14:05:20.6000000Z 	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:27)
+2026-11-08T14:05:20.7000000Z 	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:127)
+2026-11-08T14:05:20.8000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:20.9000000Z 	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:126)
+2026-11-08T14:05:21.0000000Z 	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:70)
+2026-11-08T14:05:21.1000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0(NodeTestTask.java:144)
+2026-11-08T14:05:21.2000000Z 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+2026-11-08T14:05:21.3000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:144)
+2026-11-08T14:05:21.4000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:110)
+2026-11-08T14:05:21.5000000Z 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+2026-11-08T14:05:21.6000000Z 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+2026-11-08T14:05:21.7000000Z 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+2026-11-08T14:05:21.8000000Z Caused by: java.lang.NullPointerException: Cannot invoke "java.util.List.size()" because "vets" is null
+2026-11-08T14:05:21.9000000Z 	at org.springframework.samples.petclinic.vet.VetController.showVetList(VetController.java:46)
+2026-11-08T14:05:22.0000000Z 	... 20 more
+2026-11-08T14:05:22.1000000Z 
+2026-11-08T14:05:22.2000000Z [INFO] Report line 1
+2026-11-08T14:05:22.3000000Z [INFO] Report line 2
+2026-11-08T14:05:22.4000000Z [INFO] Report line 3
+2026-11-08T14:05:22.5000000Z [INFO] Report line 4
+2026-11-08T14:05:22.6000000Z [INFO] Report line 5
+2026-11-08T14:05:22.7000000Z [INFO] Report line 6
+2026-11-08T14:05:22.8000000Z [INFO] Report line 7
+2026-11-08T14:05:22.9000000Z [INFO] Report line 8
+2026-11-08T14:05:23.0000000Z [INFO] Report line 9
+2026-11-08T14:05:23.1000000Z [INFO] Report line 10
+2026-11-08T14:05:23.2000000Z [INFO] Report line 11
+2026-11-08T14:05:23.3000000Z [INFO] Report line 12
+2026-11-08T14:05:23.4000000Z [INFO] Report line 13
+2026-11-08T14:05:23.5000000Z [INFO] Report line 14
+2026-11-08T14:05:23.6000000Z [INFO] Report line 15
+2026-11-08T14:05:23.7000000Z [INFO] Report line 16
+2026-11-08T14:05:23.8000000Z [INFO] Report line 17
+2026-11-08T14:05:23.9000000Z [INFO] Report line 18
+2026-11-08T14:05:24.0000000Z [INFO] Report line 19
+2026-11-08T14:05:24.1000000Z [INFO] Report line 20
+2026-11-08T14:05:24.2000000Z [INFO] Report line 21
+2026-11-08T14:05:24.3000000Z [INFO] Report line 22
+2026-11-08T14:05:24.4000000Z [INFO] Report line 23
+2026-11-08T14:05:24.5000000Z [INFO] Report line 24
+2026-11-08T14:05:24.6000000Z [INFO] Report line 25
+2026-11-08T14:05:24.7000000Z [INFO] Report line 26
+2026-11-08T14:05:24.8000000Z [INFO] Report line 27
+2026-11-08T14:05:24.9000000Z [INFO] Report line 28
+2026-11-08T14:05:25.0000000Z [INFO] Report line 29
+2026-11-08T14:05:25.1000000Z [INFO] Report line 30
+2026-11-08T14:05:25.2000000Z [INFO] Report line 31
+2026-11-08T14:05:25.3000000Z [INFO] Report line 32
+2026-11-08T14:05:25.4000000Z [INFO] Report line 33
+2026-11-08T14:05:25.5000000Z [INFO] Report line 34
+2026-11-08T14:05:25.6000000Z [INFO] Report line 35
+2026-11-08T14:05:25.7000000Z [INFO] Report line 36
+2026-11-08T14:05:25.8000000Z [INFO] Report line 37
+2026-11-08T14:05:25.9000000Z [INFO] Report line 38
+2026-11-08T14:05:26.0000000Z [INFO] Report line 39
+2026-11-08T14:05:26.1000000Z [INFO] Report line 40
+2026-11-08T14:05:26.2000000Z [INFO] BUILD FAILURE
+2026-11-08T14:05:26.3000000Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project spring-petclinic: There are test failures.
+2026-11-08T14:05:26.4000000Z ##[error]Process completed with exit code 1.
+2026-11-08T14:05:26.5000000Z Post job cleanup.
+2026-11-08T14:05:26.6000000Z Cleaning up orphan processes
