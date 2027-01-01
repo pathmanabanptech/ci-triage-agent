@@ -1,15 +1,20 @@
 """``ci-triage`` command. Results go to stdout, notes and errors to stderr.
 
-Exit codes: 0 success, 2 bad input.
+Exit codes: 0 success, 1 model call failed, 2 bad input.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from anthropic import AnthropicBedrock, AnthropicError
+from botocore.exceptions import BotoCoreError  # type: ignore[import-untyped]
+
+from ci_triage.analyze import analyze
 from ci_triage.processing.prepare import prepare_log
 
 
@@ -34,6 +39,23 @@ def _prepare(raw: str) -> int:
     return 0
 
 
+def _analyze(raw: str) -> int:
+    try:
+        model = os.environ["MODEL_ID"]
+        client = AnthropicBedrock(
+            aws_region=os.environ["AWS_REGION"], aws_profile=os.environ["AWS_PROFILE"]
+        )
+        print(analyze(prepare_log(raw).text, client, model))
+    except KeyError as e:
+        print(f"error: {e.args[0]} is not set (see .env.example)", file=sys.stderr)
+        return 1
+    # Missing AWS credentials raise RuntimeError, a bad profile or expired sign-in BotoCoreError.
+    except (AnthropicError, BotoCoreError, RuntimeError) as e:
+        print(f"error: {' '.join(str(e).split())}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ci-triage", description="Find the root cause of a failed CI build."
@@ -42,7 +64,9 @@ def _parser() -> argparse.ArgumentParser:
     prepare = commands.add_parser(
         "prepare", help="print the cleaned, redacted excerpt a model would see (no model call)"
     )
-    prepare.add_argument("log", help="path to a raw CI log, or - for stdin")
+    analyze_ = commands.add_parser("analyze", help="ask the model for the root cause and a fix")
+    for command in (prepare, analyze_):
+        command.add_argument("log", help="path to a raw CI log, or - for stdin")
     return parser
 
 
@@ -56,7 +80,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not raw.strip():
         print("error: the log is empty", file=sys.stderr)
         return 2
-    return _prepare(raw)
+    return _analyze(raw) if args.command == "analyze" else _prepare(raw)
 
 
 if __name__ == "__main__":
