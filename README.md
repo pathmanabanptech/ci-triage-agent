@@ -20,7 +20,8 @@ aws login --profile ci-triage
 uv run --env-file .env ci-triage analyze path/to/job.log
 ```
 
-Sends that excerpt to the model and prints the root cause, a fix and the log lines that show it.
+Sends that excerpt to the model and prints JSON: `category`, `root_cause`, `fix`, `evidence`
+(line numbers and quotes) and `confidence`.
 
 ## Develop
 

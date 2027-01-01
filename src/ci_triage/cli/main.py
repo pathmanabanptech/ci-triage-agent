@@ -45,7 +45,7 @@ def _analyze(raw: str) -> int:
         client = AnthropicBedrock(
             aws_region=os.environ["AWS_REGION"], aws_profile=os.environ["AWS_PROFILE"]
         )
-        print(analyze(prepare_log(raw).text, client, model))
+        print(analyze(prepare_log(raw).text, client, model).model_dump_json(indent=2))
     except KeyError as e:
         print(f"error: {e.args[0]} is not set (see .env.example)", file=sys.stderr)
         return 1
@@ -64,7 +64,7 @@ def _parser() -> argparse.ArgumentParser:
     prepare = commands.add_parser(
         "prepare", help="print the cleaned, redacted excerpt a model would see (no model call)"
     )
-    analyze_ = commands.add_parser("analyze", help="ask the model for the root cause and a fix")
+    analyze_ = commands.add_parser("analyze", help="ask the model for a diagnosis, printed as JSON")
     for command in (prepare, analyze_):
         command.add_argument("log", help="path to a raw CI log, or - for stdin")
     return parser
