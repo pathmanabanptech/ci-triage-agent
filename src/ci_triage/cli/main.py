@@ -11,10 +11,10 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from anthropic import AnthropicBedrock, AnthropicError
+from anthropic import AnthropicError
 from botocore.exceptions import BotoCoreError  # type: ignore[import-untyped]
 
-from ci_triage.analyze import analyze
+from ci_triage.analyze import analyze, bedrock_client
 from ci_triage.processing.prepare import prepare_log
 
 
@@ -42,9 +42,7 @@ def _prepare(raw: str) -> int:
 def _analyze(raw: str) -> int:
     try:
         model = os.environ["MODEL_ID"]
-        client = AnthropicBedrock(
-            aws_region=os.environ["AWS_REGION"], aws_profile=os.environ["AWS_PROFILE"]
-        )
+        client = bedrock_client()
         print(analyze(prepare_log(raw).text, client, model).model_dump_json(indent=2))
     except KeyError as e:
         print(f"error: {e.args[0]} is not set (see .env.example)", file=sys.stderr)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Literal
 
 from anthropic import AnthropicBedrock
@@ -44,6 +45,13 @@ class Diagnosis(BaseModel):
         "library versions or the contents of files; empty if none"
     )
     confidence: Literal["low", "medium", "high"]
+
+
+def bedrock_client() -> AnthropicBedrock:
+    """``AWS_PROFILE`` is for laptops; on AWS the role supplies the credentials."""
+    return AnthropicBedrock(
+        aws_region=os.environ["AWS_REGION"], aws_profile=os.environ.get("AWS_PROFILE")
+    )
 
 
 def analyze(log_text: str, client: AnthropicBedrock, model: str) -> Diagnosis:

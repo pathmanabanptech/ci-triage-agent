@@ -32,9 +32,8 @@ def test_analyze_command_prints_valid_json_and_sends_no_secrets(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     fake = FakeClient()
-    monkeypatch.setattr(cli, "AnthropicBedrock", lambda **_: fake)
-    for name in ("MODEL_ID", "AWS_REGION", "AWS_PROFILE"):
-        monkeypatch.setenv(name, "test")
+    monkeypatch.setattr(cli, "bedrock_client", lambda: fake)
+    monkeypatch.setenv("MODEL_ID", "test")
 
     assert cli.main(["analyze", str(LOG)]) == 0
     printed = Diagnosis.model_validate_json(capsys.readouterr().out)
